@@ -195,6 +195,7 @@ namespace BulkUploader.Controllers
             HttpPostedFileBase Wiredbillcredits,
             HttpPostedFileBase ComKPINational,
             HttpPostedFileBase InitCashFund,
+            HttpPostedFileBase RLOCondition,
             //HttpPostedFileBase ProfitLossStatement,
             string date
             )
@@ -226,6 +227,7 @@ namespace BulkUploader.Controllers
                         { "Wiredbillcredits", (Wiredbillcredits,"Temp_Wiredbillcredits") },
                         { "ComKPINational", (ComKPINational,"Temp_Commission_NationalKPI") },
                         { "InitCashFund", (InitCashFund,"Temp_InitialCashFund") },
+                        { "RLOCondition", (RLOCondition,"Temp_RLOcondition") },
                         //{ "ProfitLossStatement", (ProfitLossStatement,"Temp_ProfitLossStatement") },
                     };
                 //var missingFiles = files.Where(f => f.Value.File == null || f.Value.File.ContentLength == 0).Select(f => f.Key).ToList();
