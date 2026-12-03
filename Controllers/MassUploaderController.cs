@@ -1,17 +1,18 @@
-﻿using System;
+﻿using BulkUploader.Models;
+using DevExpress.Data.Extensions;
+using OfficeOpenXml;
+using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
+using System.Data.SqlClient;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
-using OfficeOpenXml;
-using System.Configuration;
-using System.Data.SqlClient;
-using BulkUploader.Models;
-using System.Diagnostics;
-using System.IO;
-using System.Text.RegularExpressions;
-using System.Globalization;
 
 namespace BulkUploader.Controllers
 {
@@ -1453,6 +1454,7 @@ namespace BulkUploader.Controllers
 
                     // Get table schema
                     DataTable dbSchema = con.GetSchema("Columns", new[] { null, null, tableName, null });
+                    var destinationColumns = dbSchema.AsEnumerable().Select(r => r["COLUMN_NAME"].ToString()).ToList();
 
                     // Sort by ordinal position of table column
                     var dbColumns = dbSchema.AsEnumerable()
@@ -1494,7 +1496,16 @@ namespace BulkUploader.Controllers
                         // Explicit mapping
                         foreach (DataColumn col in dt.Columns)
                         {
-                            bulk.ColumnMappings.Add(col.ColumnName, col.ColumnName);
+                            string key = Regex.Replace(col.ColumnName.Trim(), @"\s+", "").ToLower();
+
+                            string destinationColumn = destinationColumns.FirstOrDefault(
+                                x => Regex.Replace(x.Trim(), @"\s+", "").ToLower() == key
+                            );
+
+                            if (destinationColumn != null)
+                            {
+                                bulk.ColumnMappings.Add(col.ColumnName, destinationColumn);
+                            }
                         }
 
                         bulk.WriteToServer(dt);
