@@ -440,7 +440,7 @@ namespace BulkUploader.DAL
                 {
                     if (reader.Read())
                     {
-                        if (reader.FieldCount == 1)
+                        if (reader.FieldCount > 0)
                         {
                             strMessage = Convert.ToInt32(reader[0]) == 1
                                 ? "Operation was successful"
