@@ -1224,11 +1224,9 @@ namespace BulkUploader.Controllers
         // POST
         [HttpPost]
         public ActionResult WeeklyOffsetUploader(
-            HttpPostedFileBase CreditSupportOne,
             HttpPostedFileBase Discounts,
             HttpPostedFileBase IntangibleReturns,
             HttpPostedFileBase JLines,
-            HttpPostedFileBase Prepaid,
             HttpPostedFileBase RestockingFees,
             HttpPostedFileBase Return,
             HttpPostedFileBase TradeIn,
@@ -1240,11 +1238,9 @@ namespace BulkUploader.Controllers
             {
                 var files = new Dictionary<string, (HttpPostedFileBase File, string Table)>
             {
-                { "CreditSupportOne", (CreditSupportOne, "Temp_CreditSupportOne_Weekly") },
                 { "Discounts", (Discounts,"Temp_Discounts_Weekly") },
                 { "IntangibleReturns", (IntangibleReturns,"Temp_IntangibleReturns_Weekly") },
                 { "JLines", (JLines,"Temp_Jlines_Weekly") },
-                { "Prepaid", (Prepaid,"Temp_Prepaid_Weekly") },
                 { "RestockingFees", (RestockingFees,"Temp_Restocking_Weekly") },
                 { "Return", (Return,"Temp_Returns_Weekly") },
                 { "TradeIn", (TradeIn,"Temp_TradeIn_Weekly") },
