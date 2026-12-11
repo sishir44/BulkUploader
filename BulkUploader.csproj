@@ -366,6 +366,7 @@
     <Content Include="Views\MassUploader\EdftUploader.cshtml" />
     <Content Include="Views\MassUploader\ExpectedCommissionUploader.cshtml" />
     <Content Include="Views\MassUploader\WeeklyOffsetUploader.cshtml" />
+    <Content Include="Views\MassUploader\EntertainmentDetailsUploader.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\Uploads\" />

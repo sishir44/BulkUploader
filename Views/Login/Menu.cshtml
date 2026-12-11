@@ -48,7 +48,7 @@
     .file-grid {
         margin-left: 100px;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         gap: 2px 3px;
     }
 
@@ -450,6 +450,13 @@
         <div class="file-row">
             <label class="uploader-label">WeeklyOffSet</label>
             <button class="circle-btn" onclick="window.open('@Url.Action("WeeklyOffsetUploader", "MassUploader")', '_blank')">
+                &#x1F517;
+            </button>
+        </div>
+
+        <div class="file-row">
+            <label class="uploader-label">EntertainmentDetails</label>
+            <button class="circle-btn" onclick="window.open('@Url.Action("EntertainmentDetailsUploader", "MassUploader")', '_blank')">
                 &#x1F517;
             </button>
         </div>
