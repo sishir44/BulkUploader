@@ -440,19 +440,9 @@ namespace BulkUploader.DAL
                 {
                     if (reader.Read())
                     {
-                        if (reader.FieldCount > 0)
-                        {
-                            strMessage = Convert.ToInt32(reader[0]) == 1
-                                ? "Operation was successful"
-                                : "No Record Updated";
-                        }
-                        else
-                        {
-                            strMessage = reader["Message"].ToString();
-
-                            int oldCount = Convert.ToInt32(reader["OldDataCount"]);
-                            int newCount = Convert.ToInt32(reader["NewDataCount"]);
-                        }
+                        strMessage = reader["Message"] != DBNull.Value
+                            ? reader["Message"].ToString()
+                            : "No Record Updated";
                     }
                     else
                     {
