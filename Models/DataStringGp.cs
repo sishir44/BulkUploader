@@ -1231,6 +1231,24 @@ namespace BulkUploader.Models
             }
         }
 
+        public static string VABCompensationUpdateSTP(string date)
+        {
+            try
+            {
+                string status = "";
+                DAL.DAL objDal = new DAL.DAL();
+                objDal.ProcName = "UpdateFct_MY_MTDVABCompensation";
+                DAL.SPParameters spParam = new DAL.SPParameters();
+                spParam.SetParam("@InputDate", SqlDbType.VarChar, date);
+                status = objDal.AddData(spParam);
+                return status == "Operation was successful" ? "1" : status;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
         public static string EntertainmentOrderDetailsUpdateSTP(string date)
         {
             try
