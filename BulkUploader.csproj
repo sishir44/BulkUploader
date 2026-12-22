@@ -368,6 +368,7 @@
     <Content Include="Views\MassUploader\WeeklyOffsetUploader.cshtml" />
     <Content Include="Views\MassUploader\EntertainmentDetailsUploader.cshtml" />
     <Content Include="Views\MassUploader\VABCompensationUploader.cshtml" />
+    <Content Include="Views\MassUploader\DigitalTransactionUploader.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\Uploads\" />
