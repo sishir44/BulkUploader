@@ -1249,13 +1249,13 @@ namespace BulkUploader.Models
             }
         }
 
-        public static string CommissionPayOutUpdateSTP(string date)
+        public static string NewMTDUpdateSTP(string date)
         {
             try
             {
                 string status = "";
                 DAL.DAL objDal = new DAL.DAL();
-                objDal.ProcName = "UpdateFct_MY_CommissionPayout";
+                objDal.ProcName = "UpdateFct_MY_NewMTDUploader";
                 DAL.SPParameters spParam = new DAL.SPParameters();
                 spParam.SetParam("@InputDate", SqlDbType.VarChar, date);
                 status = objDal.AddData(spParam);

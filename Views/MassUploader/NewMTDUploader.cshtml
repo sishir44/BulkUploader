@@ -1,5 +1,5 @@
 @{
-    ViewBag.Title = "Quantum Uploaderd";
+    ViewBag.Title = "New MTD Uploader";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
@@ -218,13 +218,13 @@
 
 
 <div class="upload-wrapper">
-    @using (Html.BeginForm("QuantumUploader", "MassUploader",
+    @using (Html.BeginForm("NewMTDUploader", "MassUploader",
         FormMethod.Post,
         new { enctype = "multipart/form-data", id = "excelForm" }))
     {
 
         <div class="upload-header">
-            <h2 class="upload-title">&#128202; Quantum Uploader</h2>
+            <h2 class="upload-title">New MTD Uploader</h2>
             <div class="date-wrapper">
                 @*<input type="date" class="date-picker" id="date" name="date" />*@
                 <input type="date" class="date-picker" id="date" name="date" value="@DateTime.Now.AddDays(-1).ToString("yyyy-MM-dd")" />
@@ -239,28 +239,18 @@
         <div class="file-grid">
 
             <div class="file-row">
-                <label>QuantumFiber</label>
+                <label>Quantum Fiber</label>
                 <input type="file" name="QuantumFiber" accept=".xls,.xlsx" />
             </div>
 
             <div class="file-row">
-                <label>Authorized Retail Premium</label>
-                <input type="file" name="AuthorizedRetailPremium" accept=".xls,.xlsx" />
+                <label>Digital Transaction</label>
+                <input type="file" name="DigitalTrans" accept=".xls,.xlsx" />
             </div>
 
             <div class="file-row">
-                <label>Commission Deduction</label>
-                <input type="file" name="CommissionDeduction" accept=".xls,.xlsx" />
-            </div>
-
-            <div class="file-row">
-                <label>Employee Earnings</label>
-                <input type="file" name="EmployeeEarnings" accept=".xls,.xlsx" />
-            </div>
-
-            <div class="file-row">
-                <label>Employee KPI</label>
-                <input type="file" name="EmployeeKPI" accept=".xls,.xlsx" />
+                <label>EntertainmentDetail</label>
+                <input type="file" name="EntertainmentOrder" accept=".xls,.xlsx" />
             </div>
 
         </div>

@@ -1062,12 +1062,12 @@ namespace BulkUploader.Controllers
 
         [HttpGet]
         [ValidateInput(false)]
-        public ActionResult QuantumUploader()
+        public ActionResult CommissionPayOutUploader()
         {
             return View();
         }
         [HttpPost]
-        public ActionResult QuantumUploader(HttpPostedFileBase QuantumFiber, HttpPostedFileBase AuthorizedRetailPremium, HttpPostedFileBase CommissionDeduction, HttpPostedFileBase EmployeeEarnings, HttpPostedFileBase EmployeeKPI, string date)
+        public ActionResult CommissionPayOutUploader(HttpPostedFileBase QuantumFiber, HttpPostedFileBase AuthorizedRetailPremium, HttpPostedFileBase CommissionDeduction, HttpPostedFileBase EmployeeEarnings, HttpPostedFileBase EmployeeKPI, string date)
         {
             try
             {
@@ -1129,12 +1129,12 @@ namespace BulkUploader.Controllers
                 {
                     ViewBag.Warning = (ViewBag.Warning ?? "") + "\nAll files must be uploaded to the temp tables.";
                 }
-                return View("QuantumUploader");
+                return View("CommissionPayOutUploader");
             }
             catch (System.Exception ex)
             {
                 ViewBag.Warning = ex.ToString() + "\n\n" + ex.StackTrace;
-                return View("QuantumUploader");
+                return View("CommissionPayOutUploader");
             }
         }
 
@@ -1607,12 +1607,12 @@ namespace BulkUploader.Controllers
 
         [HttpGet]
         [ValidateInput(false)]
-        public ActionResult CommissionPayOutUploader()
+        public ActionResult NewMTDUploader()
         {
             return View();
         }
         [HttpPost]
-        public ActionResult CommissionPayOutUploader(HttpPostedFileBase QuantumFiber, HttpPostedFileBase DigitalTrans, HttpPostedFileBase EntertainmentOrder, string date)
+        public ActionResult NewMTDUploader(HttpPostedFileBase QuantumFiber, HttpPostedFileBase DigitalTrans, HttpPostedFileBase EntertainmentOrder, string date)
         {
             try
             {
@@ -1657,7 +1657,7 @@ namespace BulkUploader.Controllers
 
                 if (res == "1" && !missingFiles.Any() && string.IsNullOrWhiteSpace(Convert.ToString(ViewBag.Warning)))
                 {
-                    status = DataStringGp.CommissionPayOutUpdateSTP(date);
+                    status = DataStringGp.NewMTDUpdateSTP(date);
                     if (status == "1" || (int.TryParse(status, out int result) && result > 0))
                     {
                         ViewBag.Success = "Uploaded Successfully!";
@@ -1672,12 +1672,12 @@ namespace BulkUploader.Controllers
                 {
                     ViewBag.Warning = (ViewBag.Warning ?? "") + "\nAll files must be uploaded to the temp tables.";
                 }
-                return View("CommissionPayOutUploader");
+                return View("NewMTDUploader");
             }
             catch (System.Exception ex)
             {
                 ViewBag.Warning = ex.ToString() + "\n\n" + ex.StackTrace;
-                return View("CommissionPayOutUploader");
+                return View("NewMTDUploader");
             }
         }
 
