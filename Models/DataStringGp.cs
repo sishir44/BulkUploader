@@ -1141,6 +1141,27 @@ namespace BulkUploader.Models
             }
         }
 
+        public static string MonthlyOffsetUpdateSTP(string date)
+        {
+            try
+            {
+                string status = "";
+                //DateTime InputDate = DateTime.Now.Date;
+                //string formattedDate = InputDate.ToString("yyyy-MM-dd");
+                DAL.DAL objDal = new DAL.DAL();
+                //objDal.ProcName = "updateFct_my_mtd_Comissionsummary";
+                objDal.ProcName = "update_insert_ComissionOffset";
+                DAL.SPParameters spParam = new DAL.SPParameters();
+                spParam.SetParam("@InputDate", SqlDbType.VarChar, date);
+                status = objDal.AddData(spParam);
+                return status == "Operation was successful" ? "1" : status;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
         public static string WeeklyOffsetUpdateSTP(string date)
         {
             try

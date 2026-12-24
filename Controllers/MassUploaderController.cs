@@ -177,26 +177,24 @@ namespace BulkUploader.Controllers
             HttpPostedFileBase SMFBBSummary,
             HttpPostedFileBase SMFDetail,
             HttpPostedFileBase SMFSummary,
-            HttpPostedFileBase ARCompensationOffset,
-            HttpPostedFileBase DemoDevices,
-            HttpPostedFileBase IntangibleSKUs,
-            HttpPostedFileBase Jline,
-            HttpPostedFileBase ManualDiscount,
-            HttpPostedFileBase Restocking,
-            HttpPostedFileBase Returns,
-            //HttpPostedFileBase InventoryShrink,
-            HttpPostedFileBase RLONotReceived,
-            HttpPostedFileBase SerializedSold,
-            HttpPostedFileBase Shrink1,
-            HttpPostedFileBase Shrink2,
-            HttpPostedFileBase TradeIns,
-            HttpPostedFileBase Treasury,
-            HttpPostedFileBase WirelessBillCreds,
-            HttpPostedFileBase Wiredbillcredits,
+            //HttpPostedFileBase ARCompensationOffset,
+            //HttpPostedFileBase DemoDevices,
+            //HttpPostedFileBase IntangibleSKUs,
+            //HttpPostedFileBase Jline,
+            //HttpPostedFileBase ManualDiscount,
+            //HttpPostedFileBase Restocking,
+            //HttpPostedFileBase Returns,
+            //HttpPostedFileBase RLONotReceived,
+            //HttpPostedFileBase SerializedSold,
+            //HttpPostedFileBase Shrink1,
+            //HttpPostedFileBase Shrink2,
+            //HttpPostedFileBase TradeIns,
+            //HttpPostedFileBase Treasury,
+            //HttpPostedFileBase WirelessBillCreds,
+            //HttpPostedFileBase Wiredbillcredits,
             HttpPostedFileBase ComKPINational,
-            HttpPostedFileBase InitCashFund,
-            HttpPostedFileBase RLOCondition,
-            //HttpPostedFileBase ProfitLossStatement,
+            //HttpPostedFileBase InitCashFund,
+            //HttpPostedFileBase RLOCondition,
             string date
             )
         {
@@ -210,25 +208,24 @@ namespace BulkUploader.Controllers
                         { "SMFBBSummary", (SMFBBSummary,"Temp_SMFBBSummary") },
                         { "SMFDetail", (SMFDetail,"Temp_SMFDetail") },
                         { "SMFSummary", (SMFSummary,"Temp_SMFSummary") },
-                        { "ARCompensationOffset", (ARCompensationOffset,"Temp_ARCompensation_Offset") },
-                        { "DemoDevices", (DemoDevices,"temp_demodevices") },
-                        { "IntangibleSKUs", (IntangibleSKUs,"Temp_intangible") },
-                        { "Jline", (Jline,"temp_jline") },
-                        { "ManualDiscount", (ManualDiscount,"temp_manualdiscounts") },
-                        { "Restocking", (Restocking,"Temp_Restocking") },
-                        { "Returns", (Returns,"Temp_Returns") },
-                        { "RLONotReceived", (RLONotReceived,"Temp_RLONotRecieved") },
-                        { "SerializedSold", (SerializedSold,"Temp_SerializedSold") },
-                        { "Shrink1", (Shrink1,"Temp_Shrink1") },
-                        { "Shrink2", (Shrink2,"Temp_Shrink2") },
-                        { "TradeIns", (TradeIns,"temp_tradein") },
-                        { "Treasury", (Treasury,"temp_treasury") },
-                        { "WirelessBillCreds", (WirelessBillCreds,"Temp_WirelessBillCreds") },
-                        { "Wiredbillcredits", (Wiredbillcredits,"Temp_Wiredbillcredits") },
+                        //{ "ARCompensationOffset", (ARCompensationOffset,"Temp_ARCompensation_Offset") },
+                        //{ "DemoDevices", (DemoDevices,"temp_demodevices") },
+                        //{ "IntangibleSKUs", (IntangibleSKUs,"Temp_intangible") },
+                        //{ "Jline", (Jline,"temp_jline") },
+                        //{ "ManualDiscount", (ManualDiscount,"temp_manualdiscounts") },
+                        //{ "Restocking", (Restocking,"Temp_Restocking") },
+                        //{ "Returns", (Returns,"Temp_Returns") },
+                        //{ "RLONotReceived", (RLONotReceived,"Temp_RLONotRecieved") },
+                        //{ "SerializedSold", (SerializedSold,"Temp_SerializedSold") },
+                        //{ "Shrink1", (Shrink1,"Temp_Shrink1") },
+                        //{ "Shrink2", (Shrink2,"Temp_Shrink2") },
+                        //{ "TradeIns", (TradeIns,"temp_tradein") },
+                        //{ "Treasury", (Treasury,"temp_treasury") },
+                        //{ "WirelessBillCreds", (WirelessBillCreds,"Temp_WirelessBillCreds") },
+                        //{ "Wiredbillcredits", (Wiredbillcredits,"Temp_Wiredbillcredits") },
                         { "ComKPINational", (ComKPINational,"Temp_Commission_NationalKPI") },
-                        { "InitCashFund", (InitCashFund,"Temp_InitialCashFund") },
-                        { "RLOCondition", (RLOCondition,"Temp_RLOcondition") },
-                        //{ "ProfitLossStatement", (ProfitLossStatement,"Temp_ProfitLossStatement") },
+                        //{ "InitCashFund", (InitCashFund,"Temp_InitialCashFund") },
+                        //{ "RLOCondition", (RLOCondition,"Temp_RLOcondition") },
                     };
                 //var missingFiles = files.Where(f => f.Value.File == null || f.Value.File.ContentLength == 0).Select(f => f.Key).ToList();
                 var uploadedFiles = new List<string>();
@@ -1681,6 +1678,125 @@ namespace BulkUploader.Controllers
             }
         }
 
+        [HttpGet]
+        [ValidateInput(false)]
+        [OverrideAuthentication]
+        public ActionResult MonthlyOffsetUploader()
+        {
+            return View();
+        }
+
+        // POST
+        [HttpPost]
+        public ActionResult MonthlyOffsetUploader(
+            HttpPostedFileBase ARCompensationOffset,
+            HttpPostedFileBase DemoDevices,
+            HttpPostedFileBase IntangibleSKUs,
+            HttpPostedFileBase Jline,
+            HttpPostedFileBase ManualDiscount,
+            HttpPostedFileBase Restocking,
+            HttpPostedFileBase Returns,
+            HttpPostedFileBase RLONotReceived,
+            HttpPostedFileBase SerializedSold,
+            HttpPostedFileBase Shrink1,
+            HttpPostedFileBase Shrink2,
+            HttpPostedFileBase TradeIns,
+            HttpPostedFileBase Treasury,
+            HttpPostedFileBase WirelessBillCreds,
+            HttpPostedFileBase Wiredbillcredits,
+            HttpPostedFileBase InitCashFund,
+            HttpPostedFileBase RLOCondition,
+            string date
+            )
+        {
+            try
+            {
+                var files = new Dictionary<string, (HttpPostedFileBase File, string Table)>
+                    {
+                        { "ARCompensationOffset", (ARCompensationOffset,"Temp_ARCompensation_Offset") },
+                        { "DemoDevices", (DemoDevices,"temp_demodevices") },
+                        { "IntangibleSKUs", (IntangibleSKUs,"Temp_intangible") },
+                        { "Jline", (Jline,"temp_jline") },
+                        { "ManualDiscount", (ManualDiscount,"temp_manualdiscounts") },
+                        { "Restocking", (Restocking,"Temp_Restocking") },
+                        { "Returns", (Returns,"Temp_Returns") },
+                        { "RLONotReceived", (RLONotReceived,"Temp_RLONotRecieved") },
+                        { "SerializedSold", (SerializedSold,"Temp_SerializedSold") },
+                        { "Shrink1", (Shrink1,"Temp_Shrink1") },
+                        { "Shrink2", (Shrink2,"Temp_Shrink2") },
+                        { "TradeIns", (TradeIns,"temp_tradein") },
+                        { "Treasury", (Treasury,"temp_treasury") },
+                        { "WirelessBillCreds", (WirelessBillCreds,"Temp_WirelessBillCreds") },
+                        { "Wiredbillcredits", (Wiredbillcredits,"Temp_Wiredbillcredits") },
+                        { "InitCashFund", (InitCashFund,"Temp_InitialCashFund") },
+                        { "RLOCondition", (RLOCondition,"Temp_RLOcondition") },
+                    };
+                //var missingFiles = files.Where(f => f.Value.File == null || f.Value.File.ContentLength == 0).Select(f => f.Key).ToList();
+                var uploadedFiles = new List<string>();
+                var missingFiles = new List<string>();
+                string res = "";
+                string status = "";
+                foreach (var item in files)
+                {
+                    var file = item.Value.File;
+
+                    if (file != null && file.ContentLength > 0)
+                    {
+                        SaveFiles(file);
+                        res = UploadToTable(file, item.Value.Table, false, true);
+                        if (res != "1")
+                        {
+                            //ViewBag.Warning = "Data is not uploaded on temp table for: " + item.Key;
+                            ViewBag.Warning = "Data is not uploaded on temp table for: " + item.Key + "\n" + res;
+                            continue;
+                        }
+                        uploadedFiles.Add(item.Key);
+                    }
+                    else
+                    {
+                        missingFiles.Add(item.Key);
+                    }
+                }
+                if (uploadedFiles.Any() && res != "" && res != null)
+                {
+                    ViewBag.Success = "Data Uploaded to temp table: " + string.Join(", ", uploadedFiles);
+                }
+                if (missingFiles.Any())
+                    ViewBag.Warning = ViewBag.Warning + "\n" + "Not Selected Files: " + string.Join(", ", missingFiles);
+
+                if (res == "1" && !missingFiles.Any() && string.IsNullOrWhiteSpace(Convert.ToString(ViewBag.Warning)))
+                {
+                    status = DataStringGp.MonthlyOffsetUpdateSTP(date);
+                    //if (status == "1" || Convert.ToInt32(status) > 0)
+                    //{
+                    //    ViewBag.Success = "Uploaded Successfully!";
+                    //}
+                    //else
+                    //{
+                    //    //ViewBag.Warning = ViewBag.Warning + "\n" + "Not Uploaded Successfully ❌";
+                    //    ViewBag.Error = status;
+                    //}
+                    if (status == "1" || (int.TryParse(status, out int result) && result > 0))
+                    {
+                        ViewBag.Success = "Uploaded Successfully!";
+                    }
+                    else
+                    {
+                        ViewBag.Error = status;
+                    }
+                }
+                else
+                {
+                    ViewBag.Warning = (ViewBag.Warning ?? "") + "\nAll files must be uploaded to the temp tables.";
+                }
+                return View("MonthlyOffsetUploader");
+            }
+            catch (System.Exception ex)
+            {
+                ViewBag.Warning = ex.ToString() + "\n\n" + ex.StackTrace;
+                return View("MonthlyOffsetUploader");
+            }
+        }
 
 
         public void SaveFiles(HttpPostedFileBase file)

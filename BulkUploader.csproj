@@ -370,6 +370,7 @@
     <Content Include="Views\MassUploader\VABCompensationUploader.cshtml" />
     <Content Include="Views\MassUploader\DigitalTransactionUploader.cshtml" />
     <Content Include="Views\MassUploader\NewMTDUploader.cshtml" />
+    <Content Include="Views\MassUploader\MonthlyOffsetUploader.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\Uploads\" />
